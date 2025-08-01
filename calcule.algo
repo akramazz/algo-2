@@ -1,0 +1,86 @@
+Algorithm SumOfDistinctElements
+// This program calculates the sum of elements that appear only in one of the two arrays
+
+Input:
+    T1: array of integers
+    T2: array of integers
+    n1: integer, size of T1
+    n2: integer, size of T2
+
+Output:
+    sum: integer
+
+Begin
+    sum ← 0
+
+    // Loop through T1
+    For i ← 0 to n1 - 1 do
+        found ← false
+        For j ← 0 to n2 - 1 do
+            If T1[i] = T2[j] then
+                found ← true
+                Exit loop
+            End If
+        End For
+        If found = false then
+            sum ← sum + T1[i]
+        End If
+    End For
+
+    // Loop through T2
+    For i ← 0 to n2 - 1 do
+        found ← false
+        For j ← 0 to n1 - 1 do
+            If T2[i] = T1[j] then
+                found ← true
+                Exit loop
+            End If
+        End For
+        If found = false then
+            sum ← sum + T2[i]
+        End If
+    End For
+
+    Print "The sum of distinct elements is:", sum
+End
+
+
+
+
+Procedure dot_product(v1, v2, size, ps)
+// Computes the dot product of v1 and v2, stores result in ps
+
+Input:
+    v1, v2: arrays of real numbers
+    size: integer
+
+Output:
+    ps: real number (passed by reference)
+
+Begin
+    ps ← 0
+    For i ← 0 to size - 1 do
+        ps ← ps + (v1[i] * v2[i])
+    End For
+End
+
+
+
+Algorithm CheckOrthogonality
+// Checks whether n pairs of vectors are orthogonal
+
+Input:
+    n: integer, number of pairs
+    m: integer, size of vectors
+    V1, V2: arrays [n][m] of real numbers
+
+Begin
+    For i ← 0 to n - 1 do
+        Call dot_product(V1[i], V2[i], m, ps)
+        If ps = 0 then
+            Print "Vectors", i + 1, "are orthogonal."
+        Else
+            Print "Vectors", i + 1, "are not orthogonal."
+        End If
+    End For
+End
